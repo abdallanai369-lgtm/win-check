@@ -222,6 +222,9 @@
     .btn::after{animation:none}
     .btn,.copy{transition:none}
   }
+  .card2{margin-top:26px}
+  .pill-amber{color:#ffeab0;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.34)}
+  .dot-amber{background:var(--amber);box-shadow:0 0 0 4px rgba(251,191,36,.16)}
 </style>
 </head>
 <body>
@@ -285,7 +288,62 @@
       <h2>لينك مباشر للملف</h2>
       <div class="link-box">
         <a href="Windows-System-Check.bat" download="Windows-System-Check.bat" id="direct">https://abdallanai369-lgtm.github.io/win-check/Windows-System-Check.bat</a>
-        <button class="copy" type="button" id="copyBtn">نسخ اللينك</button>
+        <button class="copy" type="button" data-target="direct">نسخ اللينك</button>
+      </div>
+    </section>
+
+  </main>
+
+  <main class="card card2">
+
+    <div class="pill pill-amber"><span class="dot dot-amber"></span> بيسألك قبل كل خطوة · مفيش حذف من غير موافقتك</div>
+
+    <h1>أداة إصلاح ويندوز</h1>
+    <p class="sub">
+      بتكمّل على تقرير الفحص: نقطة استعادة الأول، تنضيف اختياري، تعطيل برامج بدء التشغيل (من غير حذف)، فحص درايفر الواي فاي، وإصلاح ملفات ويندوز.
+    </p>
+
+    <div class="chips">
+      <span class="chip">نقطة استعادة قبل أي تغيير</span>
+      <span class="chip">كل حاجة تتراجع</span>
+      <span class="chip">DISM + SFC</span>
+      <span class="chip">تقرير بالعربي</span>
+    </div>
+
+    <a class="btn" href="Windows-Fix-Tool.bat" download="Windows-Fix-Tool.bat" id="dl2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3.5v11"/>
+        <path d="M7.5 10.5 12 15l4.5-4.5"/>
+        <path d="M4.5 17.5v1.6c0 .8.6 1.4 1.4 1.4h12.2c.8 0 1.4-.6 1.4-1.4v-1.6"/>
+      </svg>
+      حمّل أداة الإصلاح
+    </a>
+    <div class="file-meta">اسم الملف: <code>Windows-Fix-Tool.bat</code> · الحجم: <b class="nw">60 كيلوبايت</b></div>
+
+    <div class="divider"></div>
+
+    <section class="steps">
+      <h2>طريقة التشغيل</h2>
+      <ol class="step-list">
+        <li><span class="num">١</span><span>اعمل <b>Restart</b> الأول لو ويندوز مستني تحديثات.</span></li>
+        <li><span class="num">٢</span><span>نزّل الملف، دوس عليه <b>كليك يمين</b> واختار <span class="kbd">Run as administrator</span>.</span></li>
+        <li><span class="num">٣</span><span>جاوب <span class="kbd">Y</span> أو <span class="kbd">N</span> على كل سؤال. لو دوست Enter بس يعني لأ.</span></li>
+        <li><span class="num">٤</span><span>في الآخر هيطلعلك تقرير <code>WinFix-Report</code> على الديسكتوب بالعربي بيقول عمل إيه بالظبط.</span></li>
+        <li><span class="num">٥</span><span>لو طلب Restart: اعمله، وبعدها شغّل الملف تاني عشان يكمّل <b>DISM و SFC</b>.</span></li>
+      </ol>
+    </section>
+
+    <section class="warn">
+      <h2>اقرا قبل ما تشغّله</h2>
+      <p><strong>الملف ده بيغيّر في الجهاز، بس بإذنك.</strong> كل خطوة بيسألك عليها الأول، وبيعمل نقطة استعادة قبل أي تغيير.</p>
+      <p><strong>مفيش حذف لأي ملف شخصي.</strong> برامج بدء التشغيل بتتعطّل بس ومش بتتشال، والتنضيف اختياري وبيعرضلك القايمة قبل ما يمسح، ومش بيحمّل ولا بيثبّت أي درايفر لوحده.</p>
+    </section>
+
+    <section class="direct">
+      <h2>لينك مباشر للملف</h2>
+      <div class="link-box">
+        <a href="Windows-Fix-Tool.bat" download="Windows-Fix-Tool.bat" id="direct2">https://abdallanai369-lgtm.github.io/win-check/Windows-Fix-Tool.bat</a>
+        <button class="copy" type="button" data-target="direct2">نسخ اللينك</button>
       </div>
     </section>
 
@@ -300,27 +358,31 @@
 
 <script>
   (function(){
-    var btn = document.getElementById('copyBtn');
-    var link = document.getElementById('direct');
-    if(!btn || !link) return;
-    var url = link.href;
-    function done(){
-      btn.textContent = 'تم النسخ ✓';
-      setTimeout(function(){ btn.textContent = 'نسخ اللينك'; }, 1800);
+    function fallback(url, done){
+      var t = document.createElement('textarea');
+      t.value = url; t.setAttribute('readonly','');
+      t.style.position = 'absolute'; t.style.left = '-9999px';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(t);
     }
-    btn.addEventListener('click', function(){
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(url).then(done, fallback);
-      } else { fallback(); }
-      function fallback(){
-        var t = document.createElement('textarea');
-        t.value = url; t.setAttribute('readonly','');
-        t.style.position = 'absolute'; t.style.left = '-9999px';
-        document.body.appendChild(t); t.select();
-        try { document.execCommand('copy'); done(); } catch(e){}
-        document.body.removeChild(t);
-      }
-    });
+    var btns = document.querySelectorAll('.copy');
+    for (var k = 0; k < btns.length; k++) {
+      (function(btn){
+        var link = document.getElementById(btn.getAttribute('data-target'));
+        if(!link) return;
+        function done(){
+          btn.textContent = 'تم النسخ ✓';
+          setTimeout(function(){ btn.textContent = 'نسخ اللينك'; }, 1800);
+        }
+        btn.addEventListener('click', function(){
+          var url = link.href;
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(url).then(done, function(){ fallback(url, done); });
+          } else { fallback(url, done); }
+        });
+      })(btns[k]);
+    }
   })();
 </script>
 </body>
