@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص شامل لنظام ويندوز | TITAN Digital</title>
+<meta name="description" content="حمّل ملف فحص شامل لنظام ويندوز: قراءة فقط، بدون أي تغيير في الجهاز، وتقرير جاهز للإرسال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b14;
+    --card:rgba(17,24,39,.72);
+    --line:rgba(148,163,184,.16);
+    --text:#e9eef8;
+    --muted:#9aa8c0;
+    --cyan:#22d3ee;
+    --violet:#7c5cff;
+    --green:#34d399;
+    --amber:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 16px 40px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(124,92,255,.22), transparent 60%),
+      radial-gradient(800px 480px at 10% 0%, rgba(34,211,238,.16), transparent 60%),
+      radial-gradient(700px 500px at 50% 115%, rgba(52,211,153,.10), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:linear-gradient(rgba(148,163,184,.05) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(148,163,184,.05) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
+    -webkit-mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;width:100%;max-width:760px}
+
+  .brand{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin-bottom:22px;
+  }
+  .logo{
+    width:38px;height:38px;border-radius:11px;
+    background:linear-gradient(140deg,var(--cyan),var(--violet));
+    display:grid;place-items:center;
+    box-shadow:0 8px 26px rgba(124,92,255,.35);
+  }
+  .logo svg{width:20px;height:20px}
+  .brand-name{font-weight:900;letter-spacing:.6px;font-size:17px}
+  .brand-name span{color:var(--muted);font-weight:600;letter-spacing:0}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:26px;
+    padding:34px 26px 26px;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 30px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+    text-align:center;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;color:#c7f9e9;
+    background:rgba(52,211,153,.12);
+    border:1px solid rgba(52,211,153,.3);
+    padding:6px 14px;border-radius:999px;
+    margin-bottom:18px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.16)}
+  h1{
+    font-size:clamp(24px,5.2vw,34px);
+    line-height:1.35;margin:0 0 12px;font-weight:900;
+    background:linear-gradient(180deg,#ffffff,#b9c7e4);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--muted);font-size:15px;line-height:1.9;margin:0 auto 24px;max-width:520px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:26px}
+  .chip{
+    font-size:12.5px;font-weight:600;color:#c9d5ea;
+    border:1px solid var(--line);background:rgba(148,163,184,.07);
+    padding:6px 12px;border-radius:10px;
+  }
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    width:100%;
+    padding:20px 24px;
+    border-radius:18px;
+    text-decoration:none;
+    color:#04121a;
+    font-weight:900;
+    font-size:19px;
+    background:linear-gradient(135deg,#5eead4,#22d3ee 42%,#7c5cff);
+    box-shadow:0 18px 44px rgba(34,211,238,.28), 0 0 0 1px rgba(255,255,255,.12) inset;
+    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .btn::after{
+    content:"";position:absolute;top:0;bottom:0;width:45%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
+    transform:translateX(-220%) skewX(-18deg);
+    animation:shine 4.6s ease-in-out infinite;
+  }
+  @keyframes shine{0%,62%{transform:translateX(-220%) skewX(-18deg)}82%,100%{transform:translateX(320%) skewX(-18deg)}}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 22px 52px rgba(34,211,238,.36), 0 0 0 1px rgba(255,255,255,.18) inset}
+  .btn:active{transform:translateY(0) scale(.995)}
+  .btn svg{width:24px;height:24px;flex:0 0 auto}
+  .file-meta{margin-top:12px;color:var(--muted);font-size:12.5px;letter-spacing:.2px}
+  .file-meta b{color:#dbe6f7;font-weight:700}
+  .file-meta code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;display:inline-block}
+
+  .divider{height:1px;background:var(--line);margin:28px 0 24px}
+
+  .steps{text-align:right}
+  .steps h2, .warn h2, .direct h2{
+    font-size:15.5px;font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:9px;color:#eaf1ff;
+  }
+  .steps h2::before{content:"";width:4px;height:18px;border-radius:3px;background:linear-gradient(var(--cyan),var(--violet))}
+  .warn h2::before{content:"";width:4px;height:18px;border-radius:3px;background:var(--amber)}
+  .direct h2::before{content:"";width:4px;height:18px;border-radius:3px;background:var(--green)}
+  ol.step-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  ol.step-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    background:rgba(148,163,184,.06);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px 14px;
+    font-size:14px;line-height:1.8;color:#dbe4f3;
+  }
+  .num{
+    flex:0 0 auto;width:24px;height:24px;border-radius:8px;
+    background:rgba(34,211,238,.14);color:#7de9f7;
+    display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:2px;
+  }
+  .kbd{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    direction:ltr;display:inline-block;
+    background:rgba(148,163,184,.14);
+    border:1px solid rgba(148,163,184,.22);
+    border-radius:7px;padding:1px 7px;font-size:12.5px;color:#eaf1ff;
+  }
+
+  .warn{
+    margin-top:22px;text-align:right;
+    background:linear-gradient(180deg,rgba(251,191,36,.10),rgba(251,191,36,.04));
+    border:1px solid rgba(251,191,36,.28);
+    border-radius:16px;padding:16px 16px 14px;
+  }
+  .warn p{margin:0;font-size:13.8px;line-height:1.95;color:#f4e7c4}
+  .warn p + p{margin-top:8px}
+  .warn strong{color:#ffe9a8}
+
+  .direct{margin-top:22px;text-align:right}
+  .link-box{
+    display:flex;align-items:center;gap:10px;
+    background:rgba(148,163,184,.06);
+    border:1px solid var(--line);
+    border-radius:14px;padding:10px 12px;
+    flex-wrap:wrap;
+  }
+  .link-box a{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    direction:ltr;text-align:left;
+    font-size:12.5px;color:#8ff0ff;text-decoration:none;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    flex:1 1 220px;min-width:0;
+  }
+  .link-box a:hover{text-decoration:underline}
+  .copy{
+    border:1px solid rgba(34,211,238,.34);
+    background:rgba(34,211,238,.12);color:#a9f3ff;
+    border-radius:10px;padding:8px 14px;font-family:inherit;
+    font-size:12.5px;font-weight:700;cursor:pointer;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .copy:hover{background:rgba(34,211,238,.2)}
+  .copy:active{transform:scale(.97)}
+
+  footer{
+    margin-top:22px;text-align:center;color:#6f7d94;font-size:12px;line-height:2;
+  }
+  footer b{color:#9fb0c9;font-weight:800;letter-spacing:.4px}
+
+  @media (max-width:520px){
+    body{padding:18px 12px 30px}
+    .card{padding:26px 18px 22px;border-radius:22px}
+    .btn{font-size:17px;padding:17px 18px}
+    .sub{font-size:14px}
+    ol.step-list li{font-size:13.2px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn::after{animation:none}
+    .btn,.copy{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#04121a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.6 21 7v6.4c0 5.1-3.6 8-9 8.9-5.4-.9-9-3.8-9-8.9V7z"/>
+        <path d="M8.4 12.1l2.5 2.5 4.7-4.8"/>
+      </svg>
+    </div>
+    <div class="brand-name">TITAN <span>Digital</span></div>
+  </div>
+
+  <main class="card">
+
+    <div class="pill"><span class="dot"></span> قراءة فقط · بدون أي تغيير في الجهاز</div>
+
+    <h1>فحص شامل لنظام ويندوز</h1>
+    <p class="sub">
+      ملف واحد صغير بتشغّله كمسؤول، بياخد حوالي ٥ دقايق، وفي الآخر بيطلعلك تقرير كامل عن حالة الجهاز على الديسكتوب جاهز للإرسال.
+    </p>
+
+    <div class="chips">
+      <span class="chip">١٦ قسم فحص</span>
+      <span class="chip">مش بيحتاج إنترنت</span>
+      <span class="chip">تقرير جاهز للإرسال</span>
+      <span class="chip">ويندوز ١٠ و ١١</span>
+    </div>
+
+    <a class="btn" href="Windows-System-Check.bat" download="Windows-System-Check.bat" id="dl">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3.5v11"/>
+        <path d="M7.5 10.5 12 15l4.5-4.5"/>
+        <path d="M4.5 17.5v1.6c0 .8.6 1.4 1.4 1.4h12.2c.8 0 1.4-.6 1.4-1.4v-1.6"/>
+      </svg>
+      حمّل الملف الآن
+    </a>
+    <div class="file-meta">اسم الملف: <code>Windows-System-Check.bat</code> · الحجم: <b>51 كيلوبايت</b></div>
+
+    <div class="divider"></div>
+
+    <section class="steps">
+      <h2>طريقة التشغيل</h2>
+      <ol class="step-list">
+        <li><span class="num">١</span><span>نزّل الملف من الزرار اللي فوق، هتلاقيه في مجلد التنزيلات بنفس الاسم.</span></li>
+        <li><span class="num">٢</span><span>دوس عليه <b>كليك يمين</b> واختار <span class="kbd">Run as administrator</span>.</span></li>
+        <li><span class="num">٣</span><span>لويندوز هيطلب منك صلاحية المسؤول، دوس <span class="kbd">Yes</span> ووافق على الرسالة.</span></li>
+        <li><span class="num">٤</span><span>سيبه يشتغل لوحده لحد ما يخلص، وفي الآخر هيطلعلك ملف <code>SystemCheck-Report.txt</code> على الديسكتوب.</span></li>
+      </ol>
+    </section>
+
+    <section class="warn">
+      <h2>تحذير مهم قبل التشغيل</h2>
+      <p><strong>الملف ده بيقرا بس.</strong> مش بيغيّر ولا بيمسح أي حاجة في الجهاز، ومش بيثبّت برامج، ومش بيعدّل أي إعداد.</p>
+      <p>بيشتغل على جهازك بس <strong>ومش بيبعت أي بيانات لأي مكان</strong>. كل اللي بيعمله إنه يقرا حالة النظام ويكتبها في تقرير نصي على الديسكتوب.</p>
+    </section>
+
+    <section class="direct">
+      <h2>لينك مباشر للملف</h2>
+      <div class="link-box">
+        <a href="Windows-System-Check.bat" download="Windows-System-Check.bat" id="direct">https://abdallanai369-lgtm.github.io/win-check/Windows-System-Check.bat</a>
+        <button class="copy" type="button" id="copyBtn">نسخ اللينك</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    صفحة تحميل من <b>TITAN Digital</b> · ملف فحص محلي، قراءة فقط<br>
+    لو الزرار مش نزّل الملف، استخدم اللينك المباشر اللي فوق.
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var btn = document.getElementById('copyBtn');
+    var link = document.getElementById('direct');
+    if(!btn || !link) return;
+    var url = link.href;
+    function done(){
+      btn.textContent = 'تم النسخ ✓';
+      setTimeout(function(){ btn.textContent = 'نسخ اللينك'; }, 1800);
+    }
+    btn.addEventListener('click', function(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var t = document.createElement('textarea');
+        t.value = url; t.setAttribute('readonly','');
+        t.style.position = 'absolute'; t.style.left = '-9999px';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch(e){}
+        document.body.removeChild(t);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
