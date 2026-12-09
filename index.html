@@ -134,7 +134,8 @@
   .btn svg{width:24px;height:24px;flex:0 0 auto}
   .file-meta{margin-top:12px;color:var(--muted);font-size:12.5px;letter-spacing:.2px}
   .file-meta b{color:#dbe6f7;font-weight:700}
-  .file-meta code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;display:inline-block}
+  .file-meta code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;display:inline-block;white-space:nowrap}
+  .nw{white-space:nowrap}
 
   .divider{height:1px;background:var(--line);margin:28px 0 24px}
 
@@ -214,6 +215,8 @@
     .btn{font-size:17px;padding:17px 18px}
     .sub{font-size:14px}
     ol.step-list li{font-size:13.2px}
+    .link-box a{white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.7}
+    .copy{width:100%}
   }
   @media (prefers-reduced-motion:reduce){
     .btn::after{animation:none}
@@ -258,7 +261,7 @@
       </svg>
       حمّل الملف الآن
     </a>
-    <div class="file-meta">اسم الملف: <code>Windows-System-Check.bat</code> · الحجم: <b>51 كيلوبايت</b></div>
+    <div class="file-meta">اسم الملف: <code>Windows-System-Check.bat</code> · الحجم: <b class="nw">51 كيلوبايت</b></div>
 
     <div class="divider"></div>
 
