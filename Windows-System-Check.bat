@@ -72,7 +72,7 @@ $ProgressPreference    = 'SilentlyContinue'
 $WarningPreference     = 'SilentlyContinue'
 $ConfirmPreference     = 'None'
 
-$ScriptVer = '1.0'
+$ScriptVer = '1.1'
 $StartTime = Get-Date
 $IsAdmin   = $false
 try {
@@ -157,7 +157,7 @@ function Run-Native([string]$commandLine, [int]$timeoutMinutes) {
         $p = Start-Process -FilePath $env:ComSpec -ArgumentList $arg -NoNewWindow -PassThru -ErrorAction Stop
         if ($timeoutMinutes -gt 0) {
             if (-not $p.WaitForExit($timeoutMinutes * 60000)) { try { $p.Kill() } catch { }; $code = -1 }
-            else { $code = $p.ExitCode }
+            else { $p.WaitForExit(); $code = $p.ExitCode }
         } else {
             $p.WaitForExit()
             $code = $p.ExitCode
@@ -596,7 +596,14 @@ if ($pending.Count -gt 0) {
 if ($IsAdmin) {
     $dism = Run-Native 'DISM /Online /Cleanup-Image /CheckHealth' 20
     KV 'Component store' ('exit ' + $dism.Code + ' | ' + (Tail-Lines $dism.Text 3))
-    if ($dism.Code -ne 0) { Issue 'متوسط' 'فحص مخزن مكونات ويندوز (DISM CheckHealth) رجع خطأ - محتاج SFC/DISM repair' }
+    # Judge by the output text first; the exit code can come back empty on some PCs.
+    $dText = [string]$dism.Text
+    $dBad  = ($dText -match 'is repairable|is not repairable|corruption was detected|Error: [0-9]')
+    $dGood = ($dText -match 'No component store corruption detected|The operation completed successfully')
+    $dCodeBad = ($null -ne $dism.Code) -and ([string]$dism.Code -ne '') -and ($dism.Code -ne 0)
+    if ($dBad) { Issue 'متوسط' 'فحص مخزن مكونات ويندوز (DISM CheckHealth) لقى مشكلة - محتاج SFC/DISM repair' }
+    elseif ($dGood) { }
+    elseif ($dCodeBad) { Issue 'متوسط' 'فحص مخزن مكونات ويندوز (DISM CheckHealth) رجع خطأ - محتاج SFC/DISM repair' }
 }
 
 # ------------------------------------------------------------ 9  security
@@ -1052,6 +1059,10 @@ if ($answer -eq 'Y') {
     KV 'SFC exit code' $sfc.Code
     if ($sfc.Code -eq 0) {
         KV 'SFC result' 'no integrity violations found'
+    } elseif (($null -eq $sfc.Code) -or ([string]$sfc.Code -eq '')) {
+        if ([string]$sfc.Text -match 'did not find any integrity violations') { KV 'SFC result' 'no integrity violations found' }
+        elseif ([string]$sfc.Text -match 'unable to fix|found corrupt files') { KV 'SFC result' 'problems found'; Issue 'عالي' 'فحص SFC لقى مشاكل في ملفات النظام - محتاج إصلاح' }
+        else { KV 'SFC result' 'exit code not available - read the output below' }
     } elseif ($sfc.Code -eq -1) {
         KV 'SFC result' 'timeout - did not finish in 45 minutes'
         Issue 'متوسط' 'فحص SFC مجاش بنتيجة (timeout) - ينفع يتعاد لوحده'
@@ -1073,7 +1084,13 @@ if ($answer -eq 'Y') {
     Write-Host '    [2/2] DISM /Online /Cleanup-Image /ScanHealth'
     $dism = Run-Native 'DISM /Online /Cleanup-Image /ScanHealth' 40
     KV 'DISM exit code' $dism.Code
+    $sText = [string]$dism.Text
     if ($dism.Code -eq 0) { KV 'DISM result' 'component store is healthy' }
+    elseif (($null -eq $dism.Code) -or ([string]$dism.Code -eq '')) {
+        if ($sText -match 'is repairable|is not repairable|corruption was detected') { KV 'DISM result' 'repairable corruption'; Issue 'عالي' 'DISM لقى مشاكل في مخزن المكونات - محتاج /RestoreHealth' }
+        elseif ($sText -match 'No component store corruption detected|The operation completed successfully') { KV 'DISM result' 'component store is healthy' }
+        else { KV 'DISM result' 'exit code not available - read the output below' }
+    }
     elseif ($dism.Code -eq -1) { KV 'DISM result' 'timeout' }
     elseif ($dism.Code -lt 0) { KV 'DISM result' 'could not start'; Issue 'منخفض' 'فحص DISM معرفش يشتغل' }
     else {
